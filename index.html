@@ -800,6 +800,27 @@ body.rg-dragging .rg-col.drop{background:color-mix(in srgb,var(--green) 12%,tran
 .fs.col>legend{cursor:pointer;user-select:none}.fs.col>legend::after{content:"▾";margin-left:8px;font-size:10px;opacity:.6}
 .fs.col.closed>legend::after{content:"▸"}.fs.col.closed{padding-bottom:6px}.fs.col.closed>:not(legend){display:none!important}
 .list-mini .hl{display:flex;align-items:flex-start;gap:6px}.list-mini .hl+.hl{margin-top:2px}.list-mini .hx{margin-left:auto;padding:0 4px;opacity:.35;min-height:0;height:20px}.list-mini .hl:hover .hx,.list-mini .hx:focus{opacity:1}
+
+.rm-board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px;align-items:start}
+.rm-col{background:var(--surface-2);border-radius:var(--r);padding:10px;min-height:120px;border-top:4px solid var(--line-2)}
+.rm-col-crit{border-top-color:var(--crit)}.rm-col-warn{border-top-color:var(--yellow)}.rm-col-info{border-top-color:var(--blue)}.rm-col-ok{border-top-color:var(--green)}.rm-col-mute{border-top-color:var(--ink-3)}
+.rm-col header h3{font-size:14px;margin:2px 2px 0;display:flex;gap:6px;align-items:center}.rm-col header h3 .num{font-size:12px;background:var(--surface);border-radius:999px;padding:0 8px;color:var(--ink-2)}
+.rm-col header p{font-size:11.5px;color:var(--ink-3);margin:2px 2px 10px}
+.rm-card{background:var(--surface);border-radius:var(--r-sm);box-shadow:var(--shadow);margin-bottom:8px;border-left:3px solid transparent}
+.rm-card.rm-crit{border-left-color:var(--crit)}
+.rm-hd{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;width:100%;padding:10px 12px;cursor:pointer}
+.rm-hd:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:var(--r-sm)}
+.rm-area{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.rm-hd b{font-size:14px;color:var(--ink)}.rm-meta{font-size:12px;color:var(--ink-2)}
+.rm-ft{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.rm-q{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px}.rm-q-eu{background:var(--crit-bg);color:var(--crit)}.rm-q-area{background:var(--info-bg);color:var(--info)}.rm-q-cliente{background:var(--warn-bg);color:var(--warn)}
+.rm-dt{font-size:11.5px;color:var(--ink-2);margin-left:auto}
+.rm-list{list-style:none;margin:0;padding:0 8px 8px;border-top:1px solid var(--line)}
+.rm-it{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;width:100%;padding:8px 4px;cursor:pointer;border-bottom:1px solid var(--line);font-size:12.5px}
+.rm-list li:last-child .rm-it{border-bottom:0}.rm-it:hover{background:var(--surface-2)}
+.rm-cli{font-weight:800;font-size:11.5px;color:var(--ink-2)}.rm-sub{font-size:11.5px;color:var(--ink-3)}.crit-t{color:var(--crit)}
+.rm-empty{font-size:12px;color:var(--ink-3);text-align:center;margin:18px 0}
+.sum-row{display:flex;gap:10px;flex-wrap:wrap}
 </style>
 
 <div class="app" id="app">
@@ -812,7 +833,7 @@ body.rg-dragging .rg-col.drop{background:color-mix(in srgb,var(--green) 12%,tran
     <nav class="navgrp"><span>Operacional</span>
       <a class="nav" href="#cronograma" data-nav="cronograma"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Cronograma</a>
       <a class="nav" href="#entrevistas" data-nav="entrevistas"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Entrevistas</a>
-      <a class="nav" href="#plano" data-nav="plano"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Plano de ação</a>
+      <a class="nav" href="#roadmap" data-nav="plano"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Plano de ação</a>
     </nav>
     <nav class="navgrp"><span>Estratégico</span>
       <a class="nav" href="#executivo" data-nav="executivo"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Visão executiva</a>
@@ -1193,10 +1214,10 @@ function nextId(prefix,coll){let mx=0;for(const id of Object.keys(S[coll])){cons
 const stampTxt=(t,d)=>`${fd(d||TODAY_ISO)} · ${t}`;
 
 /* ============ routing & render ============ */
-const VIEWS=['regua','historico','cronograma','entrevistas','plano','relatorios','executivo','parametros'];
+const VIEWS=['roadmap','regua','historico','cronograma','entrevistas','plano','relatorios','executivo','parametros'];
 let view='cronograma';
-const NAVMAP={regua:'cronograma',historico:'cronograma',relatorios:'executivo'};
-const SUBTABS={cronograma:[['cronograma','Lista'],['regua','Régua'],['historico','Histórico']],executivo:[['executivo','Painel'],['relatorios','Relatórios e Excel']]};
+const NAVMAP={roadmap:'plano',regua:'cronograma',historico:'cronograma',relatorios:'executivo'};
+const SUBTABS={plano:[['roadmap','Roadmap'],['plano','Lista']],cronograma:[['cronograma','Lista'],['regua','Régua'],['historico','Histórico']],executivo:[['executivo','Painel'],['relatorios','Relatórios e Excel']]};
 function subTabs(v){const g=SUBTABS[NAVMAP[v]||v];if(!g)return '';return `<div class="subtabs" role="tablist">${g.map(([k,l])=>`<a href="#${k}" role="tab" class="${k===v?'on':''}" aria-selected="${k===v}">${l}</a>`).join('')}</div>`}
 function route(){const h=(location.hash||'').slice(1);view=VIEWS.includes(h)&&(isAdm||h!=='parametros')?h:'cronograma';const nv=NAVMAP[view]||view;$$('.nav').forEach(a=>a.classList.toggle('on',a.dataset.nav===nv));render()}
 window.addEventListener('hashchange',route);
@@ -1205,7 +1226,7 @@ function render(){
  const v=$('#view');
  const loading=dbState==='connecting'||(dbState==='ok'&&!S.ready.clientes);
  v.innerHTML=subTabs(view)+(dbState==='off'?`<div class="banner">A base compartilhada não está disponível aqui. Abra a página pelo claude.ai, conectada à sua conta, para ver e editar os dados.</div>`:'')+
-  ({regua:vRegua,historico:vHist,relatorios:vRel,cronograma:vCrono,entrevistas:vEnt,plano:vPlano,executivo:vExec,parametros:vParams}[view])(loading);
+  ({roadmap:vRoad,regua:vRegua,historico:vHist,relatorios:vRel,cronograma:vCrono,entrevistas:vEnt,plano:vPlano,executivo:vExec,parametros:vParams}[view])(loading);
  if(view==='parametros'&&supa)setTimeout(supaAcessos,0);
  
  if(DR&&DR.kind==='quick')refreshQuick();
@@ -1452,6 +1473,54 @@ function vEnt(loading){
 }
 
 /* ── PLANO ── */
+
+/* ============ roadmap do plano de ação ============ */
+const RM_COLS=[{k:'limbo',t:'Limbo',s:'sem dono na área ou sem próximo passo com data',c:'crit'},{k:'late',t:'Atrasado',s:'a data já passou',c:'crit'},{k:'mes',t:'Este mês',s:'até o fim do mês',c:'warn'},{k:'tri',t:'Próximos 3 meses',s:'data definida',c:'info'},{k:'depois',t:'Mais à frente',s:'data depois de 3 meses',c:'info'},{k:'backlog',t:'Backlog',s:'a área reconheceu, sem data',c:'mute'},{k:'done',t:'Entregue',s:'retornado ao cliente',c:'ok'}];
+const RM_QUEM={eu:'Comigo',area:'Com a área',cliente:'Com o cliente'};
+function rmFrente(t){const d=temaD(t);const open=d.open;
+ const dono=!!(t.owner||open.some(a=>a.dono));const temArea=!!(t.area&&t.area!=='Sem área');
+ const backlog=t.encaminhamento==='Backlog'||t.proximosPassos==='Backlog'||t.statusRetorno==='Compartilhado (oportunidade)';
+ let col;
+ if(d.concluido)col=t.statusRetorno!=='Retornado ao cliente'&&(backlog||isOpo(t))?'backlog':'done';
+ else if(!temArea||!dono||((t.statusRetorno==='Não iniciado'||!t.statusRetorno)&&!d.prox))col='limbo';
+ else if(d.prox){const n=diff(d.prox);const fim=new Date(TODAY_ISO.slice(0,7)+'-01T12:00:00');fim.setMonth(fim.getMonth()+1);fim.setDate(0);col=n<0?'late':d.prox<=iso(fim)?'mes':n<=90?'tri':'depois'}
+ else col=backlog?'backlog':'limbo';
+ let quem='area';
+ if(col==='limbo'||t.statusRetorno==='Não iniciado'||!t.statusRetorno)quem='eu';
+ else if(open.length&&open.every(a=>/^aguardando/i.test(a.status||'')))quem='cliente';
+ else if(!open.length&&t.retornoArea&&t.statusRetorno!=='Retornado ao cliente'&&!isOpo(t))quem='eu';
+ if(col==='done')quem='';
+ const why=col==='limbo'?(!temArea?'sem área':!dono?'sem dono na área':(t.statusRetorno==='Não iniciado'||!t.statusRetorno)?'ainda não levado à área':'sem próximo passo com data'):'';
+ return {t,d,col,quem,why}}
+function vRoad(loading){
+ let h=headHTML('Plano de ação','roadmap: o que está com quem e para quando','');
+ if(loading)return h+loadingHTML();
+ const u=S.ui;u.rmOpen=u.rmOpen||{};
+ const all=list('temas').map(rmFrente);
+ const ents=S.entrevistas;
+ const areas=[...new Set(all.filter(x=>x.col!=='done').map(x=>x.t.area||'Sem área'))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+ const fs=all.filter(x=>(!u.rmArea||(x.t.area||'Sem área')===u.rmArea)&&(!u.rmQuem||x.quem===u.rmQuem)&&match(x.t,['cliente','tema','resumo','owner','area','id']));
+ const nQ=k=>all.filter(x=>x.quem===k&&(!u.rmArea||(x.t.area||'Sem área')===u.rmArea)).length;
+ h+=`<div class="sum-row">${[['eu','crit'],['area','info'],['cliente','warn']].map(([k,c])=>`<button type="button" class="sum ${c} sum-btn ${u.rmQuem===k?'on':''}" data-a="rmQuem" data-v="${k}" aria-pressed="${u.rmQuem===k}"><b>${nQ(k)}</b><span>${RM_QUEM[k].toLowerCase()}</span></button>`).join('')}</div>`;
+ h+=`<div class="filters" role="group" aria-label="Áreas" style="margin:10px 0 12px"><button class="btn sm ${!u.rmArea?'pri':''}" data-a="rmArea" data-v="">Todas as áreas</button>${areas.map(a=>`<button class="btn sm ${u.rmArea===a?'pri':''}" data-a="rmArea" data-v="${esc(a)}">${esc(a)}</button>`).join('')}<span style="flex:1"></span>${searchBox('Buscar cliente, tema, owner…')}</div>`;
+ // agrupa por tema + área
+ const G=new Map();fs.forEach(x=>{const key=(x.t.tema||x.t.resumo||'Sem tema')+'|'+(x.t.area||'Sem área');if(!G.has(key))G.set(key,[]);G.get(key).push(x)});
+ const rank=k=>RM_COLS.findIndex(c=>c.k===k);
+ const cards=[...G.entries()].map(([key,xs])=>{const ab=xs.filter(x=>x.col!=='done');const col=ab.length?ab.map(x=>x.col).sort((a,b)=>rank(a)-rank(b))[0]:'done';
+  const cl=[...new Set(xs.map(x=>x.t.cliente))];const bvBy={};xs.forEach(x=>{const e=ents[x.t.entrevistaId];if(e&&e.bv)bvBy[x.t.cliente]=+e.bv});
+  const prox=ab.map(x=>x.d.prox).filter(Boolean).sort()[0]||'';const quem=[...new Set(ab.map(x=>x.quem).filter(Boolean))];
+  return {key,xs,col,cl,bv:Object.values(bvBy).reduce((a,b)=>a+b,0),prox,quem,tema:xs[0].t.tema||xs[0].t.resumo||'Sem tema',area:xs[0].t.area||'Sem área',dores:xs.filter(x=>x.t.tipo==='Negativo').length,opos:xs.filter(x=>x.t.tipo!=='Negativo').length}});
+ const card=g=>{const op=u.rmOpen[g.key];const cc=RM_COLS.find(c=>c.k===g.col);
+  return `<article class="rm-card rm-${cc.c}"><button type="button" class="rm-hd" data-a="rmToggle" data-v="${esc(g.key)}" aria-expanded="${!!op}">
+   <span class="rm-area">${esc(g.area)}</span><b>${esc(g.tema)}</b>
+   <span class="rm-meta">${pl(g.cl.length,'cliente','clientes')}${g.bv?` · ${brl(g.bv)}/mês`:''}${g.dores?` · ${pl(g.dores,'dor','dores')}`:''}${g.opos?` · ${pl(g.opos,'oportunidade','oportunidades')}`:''}</span>
+   <span class="rm-ft">${g.quem.map(q=>`<span class="rm-q rm-q-${q}">${RM_QUEM[q]}</span>`).join('')}${g.prox&&g.col!=='done'?`<span class="rm-dt">${fd(g.prox)}</span>`:''}</span></button>
+   ${op?`<ul class="rm-list">${g.xs.map(x=>`<li><button type="button" class="rm-it" data-a="rmTema" data-id="${esc(x.t._id)}"><span class="rm-cli">${esc(short(x.t.cliente))}</span><span>${esc(x.t.resumo||x.t.frase||'')}</span><span class="rm-sub">${x.col==='limbo'?`<b class="crit-t">Limbo: ${esc(x.why)}</b>`:esc(x.d.sit)}${x.t.owner?` · ${esc(x.t.owner)}`:''}${x.d.prox&&x.col!=='done'?` · ${fd(x.d.prox)}`:''}${x.quem?` · ${RM_QUEM[x.quem].toLowerCase()}`:''}</span></button></li>`).join('')}</ul>`:''}</article>`};
+ const showDone=!!u.rmDone;
+ h+=`<div class="rm-board">${RM_COLS.filter(c=>c.k!=='done'||showDone).map(c=>{const cs=cards.filter(g=>g.col===c.k).sort((a,b)=>(a.prox||'9').localeCompare(b.prox||'9')||b.bv-a.bv);
+  return `<section class="rm-col rm-col-${c.c}"><header><h3>${c.t} <span class="num">${cs.length}</span></h3><p>${c.s}</p></header>${cs.map(card).join('')||'<p class="rm-empty">Nada aqui.</p>'}</section>`}).join('')}</div>
+  <p class="muted" style="font-size:12.5px;margin-top:10px">Cada cartão junta o mesmo tema na mesma área, de todos os clientes. Clique no cartão para ver as frentes e abra uma frente para dar dono, data ou próximo passo. ${showDone?'<a href="#" data-a="rmDone">Esconder entregues</a>':`<a href="#" data-a="rmDone">Mostrar entregues (${cards.filter(g=>g.col==='done').length})</a>`}</p>`;
+ return h}
 function vPlano(loading){
  let h=headHTML('Plano de ação','o que cada área deve ao cliente','');
  if(loading)return h+loadingHTML();
@@ -2289,6 +2358,11 @@ document.addEventListener('click',async ev=>{
   case 'hojeTab':u.hojeTab=b.dataset.v;render();break;
   case 'laterSec':u.later=u.later||{};u.later[b.dataset.v]=true;render();break;
   case 'filtroEtapa':u.etapa=u.etapa===b.dataset.v&&view==='cronograma'?'':b.dataset.v;if(view!=='cronograma')location.hash='cronograma';else render();break;
+  case 'rmQuem':u.rmQuem=u.rmQuem===b.dataset.v?'':b.dataset.v;render();break;
+  case 'rmArea':u.rmArea=b.dataset.v;render();break;
+  case 'rmToggle':u.rmOpen=u.rmOpen||{};u.rmOpen[b.dataset.v]=!u.rmOpen[b.dataset.v];render();break;
+  case 'rmTema':drTema(b.dataset.id);break;
+  case 'rmDone':u.rmDone=!u.rmDone;render();break;
   case 'filtroArea':u.area=u.area===b.dataset.v?'':b.dataset.v;render();break;
   case 'limpar':Object.assign(u,{q:'',etapa:'',gestor:'',kam:'',pend:''});render();break;
   case 'toggle':u.open[id]=!u.open[id];render();break;
