@@ -1611,10 +1611,21 @@ const CM_RANK={Negativo:3,Oportunidade:2,Positivo:1,Neutro:0};
 function cmNome(n){n=String(n||'');const par=n.match(/\(([^)]+)\)/);if(par)n=par[1];n=n.replace(/^Grupo\s+/i,'').replace(/\s+Terceiriza\S*.*$/i,'').replace(/\s+-\s+.*$/,'').replace(/_.*$/,'').trim();if(n===n.toUpperCase())n=n.split(/\s+/).map(w=>w.length<=5?w:w[0]+w.slice(1).toLowerCase()).join(' ');return n}
 function cmCat(tema){const c=CM_CAT.find(x=>x[2].includes(tema));return c?c[0]:'Outros'}
 function cmStatus(t){const d=temaD(t);if(d.concluido)return ['CONCLUÍDO','ok'];if(t.statusRetorno==='Não iniciado'||!t.statusRetorno)return ['A INICIAR','ini'];if(d.open.length&&d.open.every(a=>/^aguardando/i.test(a.status||'')))return ['AGUARDANDO CLIENTE','wait'];return ['EM ANDAMENTO','and']}
+
+async function cmDownload(kind,btn){if(!downloads){toast('Baixar arquivos funciona com a página aberta no claude.ai ou no site.','crit');return}btn&&(btn.disabled=true);
+ try{const h2c=await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','html2canvas');
+  const els=$$('.cm-slide');if(!els.length){toast('Abra a aba dos slides primeiro.','crit');return}
+  const shots=[];for(const el of els){const cv=await h2c(el,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});shots.push(cv)}
+  const dia=TODAY_ISO;
+  if(kind==='png'){for(let i=0;i<shots.length;i++){const blob=await new Promise(r=>shots[i].toBlob(r,'image/png'));const data=new Uint8Array(await blob.arrayBuffer());await downloads.save({filename:`FER_Comite_slide${i+1}_${dia}.png`,data})}toast('Imagens prontas.');return}
+  const P=await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js','PptxGenJS');const pp=new P();pp.layout='LAYOUT_WIDE';const W=13.333,H=7.5;
+  shots.forEach(cv=>{const sl=pp.addSlide();sl.background={color:'FFFFFF'};const r=cv.width/cv.height;let w=W,h=W/r;if(h>H){h=H;w=H*r}sl.addImage({data:cv.toDataURL('image/png'),x:(W-w)/2,y:(H-h)/2,w,h})});
+  const data=await pp.write({outputType:'uint8array'});await downloads.save({filename:`FER_Comite_${dia}.pptx`,data});toast('PowerPoint pronto.')}
+ catch(e){if(!(e&&e.code==='declined')){console.error(e);toast('Não foi possível gerar o arquivo agora.','crit')}}finally{btn&&(btn.disabled=false)}}
 function vComite(loading){
  const u=S.ui;
  const fys=[...new Set(list('entrevistas').map(e=>fy(e.data)).filter(Boolean))].sort().reverse();
- let h=headHTML('Visão executiva','os dois slides do Comitê, com os números de hoje',`${sel('f-fy',fys,u.fy,'Todas as entrevistas')}`);
+ let h=headHTML('Visão executiva','os dois slides do Comitê, com os números de hoje',`${sel('f-fy',fys,u.fy,'Todas as entrevistas')}<button class="btn" data-a="cmPng">${ICON.dl}Imagens (PNG)</button><button class="btn pri" data-a="cmPptx">${ICON.dl}PowerPoint</button>`);
  if(loading)return h+loadingHTML();
  const c=cfg();const all=list('clientes');const at=(k,n)=>(k.etapa||'').startsWith(n+'.');
  const eleg=all.filter(k=>!['LOST / fora do escopo','Recusou'].includes(k.etapa));
@@ -2457,6 +2468,8 @@ document.addEventListener('click',async ev=>{
   case 'hojeTab':u.hojeTab=b.dataset.v;render();break;
   case 'laterSec':u.later=u.later||{};u.later[b.dataset.v]=true;render();break;
   case 'filtroEtapa':u.etapa=u.etapa===b.dataset.v&&view==='cronograma'?'':b.dataset.v;if(view!=='cronograma')location.hash='cronograma';else render();break;
+  case 'cmPptx':cmDownload('pptx',b);break;
+  case 'cmPng':cmDownload('png',b);break;
   case 'rmQuem':u.rmQuem=u.rmQuem===b.dataset.v?'':b.dataset.v;render();break;
   case 'rmArea':u.rmArea=b.dataset.v;render();break;
   case 'rmToggle':u.rmOpen=u.rmOpen||{};u.rmOpen[b.dataset.v]=!u.rmOpen[b.dataset.v];render();break;
