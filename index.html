@@ -799,6 +799,7 @@ body.rg-dragging .rg-col.drop{background:color-mix(in srgb,var(--green) 12%,tran
 .fs-more>summary{cursor:pointer;font-weight:700;font-size:13.5px}
 .fs.col>legend{cursor:pointer;user-select:none}.fs.col>legend::after{content:"▾";margin-left:8px;font-size:10px;opacity:.6}
 .fs.col.closed>legend::after{content:"▸"}.fs.col.closed{padding-bottom:6px}.fs.col.closed>:not(legend){display:none!important}
+.list-mini .hl{display:flex;align-items:flex-start;gap:6px}.list-mini .hl+.hl{margin-top:2px}.list-mini .hx{margin-left:auto;padding:0 4px;opacity:.35;min-height:0;height:20px}.list-mini .hl:hover .hx,.list-mini .hx:focus{opacity:1}
 </style>
 
 <div class="app" id="app">
@@ -1653,13 +1654,14 @@ function drCliente(id){
  `<div class="dr-b" id="dr-form">
   <fieldset class="fs" data-c="blue"><legend>Situação</legend><div class="fg">${F.sel('etapa','Etapa',ETAPAS,k.etapa,{blank:false})}${F.text('kam','KAM / Consultor',k.kam,{list:nomes('kam')})}
    <div id="wrap-retomar" style="display:contents" ${['Stand by','Adiou'].includes(k.etapa)?'':'hidden'}>${F.date('retomarEm','Retomar em (obrigatório)',k.retomarEm,{hint:'Nesse dia aparece no Hoje para retomar o contato.'})}</div>
-   <div data-et="2" style="display:contents" ${/^2\./.test(k.etapa||'')?'':'hidden'}>${F.date('acionadoKam','Acionei o KAM em',k.acionadoKam,{hint:'Em branco = hoje.'})}</div>
-   <div data-et="3" style="display:contents" ${/^3\./.test(k.etapa||'')?'':'hidden'}>${F.date('convite','Convite ao cliente em',k.convite)}</div>
+   <div data-et="2" style="display:contents" hidden>${F.date('acionadoKam','Acionei o KAM em',k.acionadoKam,{hint:'Em branco = hoje.'})}</div>
+   <div data-et="3" style="display:contents" hidden>${F.date('convite','Convite ao cliente em',k.convite)}</div>
    <div data-et="4" style="display:contents" ${/^4\./.test(k.etapa||'')?'':'hidden'}>${F.date('dataAgendada','Entrevista marcada para',k.dataAgendada)}</div>
   </div></fieldset>
   <fieldset class="fs" data-c="lilac"><legend>Atualização</legend>${F.area('nota','Nova atualização','',{rows:2,hint:'Ao salvar, vira o último status e entra no histórico.'})}
-   <div id="wrap-fu" ${/^[23]\./.test(k.etapa||'')||(k.followups||[]).length?'':'hidden'}><div class="sub-h">Follow-ups</div><div class="list-mini" id="fu-list">${fuList()}</div><div style="margin-top:6px"><button class="btn sm ghost" data-a="dr-fu">${ICON.plus}Registrar follow-up hoje</button></div></div>
-   <div class="sub-h">Histórico</div><div class="list-mini">${histList()}</div></fieldset>
+   <div class="fg">${F.date('quando','Quando foi?',TODAY_ISO,{hint:'Com o KAM (etapa 2) ou com o cliente (etapa 3), conta como contato.'})}<div id="wrap-prox" style="display:contents" ${/^[23]\./.test(k.etapa||'')?'':'hidden'}>${F.date('proximoFollowup','Próximo follow-up',k.proximoFollowup&&String(k.proximoFollowup)>=TODAY_ISO?k.proximoFollowup:'',{hint:`Em branco = ${cfg().fuDias} dias depois do último contato.`})}</div></div>
+   <div id="wrap-fu" ${/^[23]\./.test(k.etapa||'')||(k.followups||[]).length?'':'hidden'}><div class="sub-h">Follow-ups</div><div class="list-mini" id="fu-list">${fuList()}</div></div>
+   <div class="sub-h">Histórico</div><div class="list-mini" id="hist-list">${histList()}</div></fieldset>
   <details class="fs-more" ${id?'':'open'}><summary>Mais detalhes <span class="muted">· nome, CD, BV, ranking, gestor, datas</span></summary>
    <div class="fg" style="margin-top:10px">${F.text('nome','Cliente',k.nome,{full:true})}${F.num('cd','CD',k.cd)}${F.num('posicao','Posição no ranking',k.posicao)}${F.num('bv','BV médio mês (R$)',k.bv,{hint:k.bv?brl(k.bv):''})}${F.text('gestor','Gestor',k.gestor,{list:nomes('gestor')})}
    <div class="f full muted" style="font-size:12px">Datas registradas: acionado o KAM ${k.acionadoKam?fd(k.acionadoKam):'–'} · convite ${k.convite?fd(k.convite):'–'} · entrevista ${k.dataAgendada?fd(k.dataAgendada):'–'} <button class="btn sm ghost" type="button" data-a="showDates">Editar datas</button></div>
@@ -1667,8 +1669,8 @@ function drCliente(id){
  </div><div class="dr-f">${id?`<button class="btn ghost danger" data-a="dr-del">Excluir</button>`:''}<span class="sp"></span><button class="btn" data-a="close">Cancelar</button><button class="btn pri" data-a="dr-save">Salvar</button></div>`);
 }
 function fuList(){const f=DR.draft.followups;return f.length?f.map((x,i)=>`<div class="row"><span class="d">${fd(x.data)}</span><span style="flex:1">${esc(x.etapa||'')}${x.nota?` · <span class="muted">${esc(x.nota)}</span>`:''}</span><button class="btn ghost sm" data-a="dr-fu-del" data-i="${i}" aria-label="Remover">${ICON.x}</button></div>`).join(''):'<div class="row muted">Nenhum follow-up registrado.</div>'}
-function histList(){const h=DR.draft.historico;if(!h.length)return '<div class="row muted">Sem histórico.</div>';const g=[];[...h].reverse().forEach(x=>{const l=g[g.length-1];if(l&&l.data===x.data)l.t.push(x.texto);else g.push({data:x.data,t:[x.texto]})});
- return g.map(x=>`<div class="row"><span class="d">${fd(x.data)}</span><span style="flex:1">${x.t.map(esc).join('<br>')}</span></div>`).join('')}
+function histList(){const h=DR.draft.historico;if(!h.length)return '<div class="row muted">Sem histórico.</div>';const g=[];h.map((x,i)=>({...x,i})).sort((a,b)=>String(b.data).localeCompare(String(a.data))||b.i-a.i).forEach(x=>{const l=g[g.length-1];if(l&&l.data===x.data)l.t.push(x);else g.push({data:x.data,t:[x]})});
+ return g.map(x=>`<div class="row"><span class="d">${fd(x.data)}</span><span style="flex:1">${x.t.map(y=>`<span class="hl">${esc(y.texto)}<button class="btn ghost sm hx" data-a="dr-hist-del" data-i="${y.i}" aria-label="Excluir este registro" title="Excluir este registro">${ICON.x}</button></span>`).join('')}</span></div>`).join('')}
 
 /* entrevista */
 function entFormHTML(e,isNew){
@@ -2317,6 +2319,7 @@ document.addEventListener('click',async ev=>{
   case 'showDates':$$('#dr-form [data-et]').forEach(w=>w.hidden=false);{const f=$('#d-acionadoKam');f&&f.scrollIntoView({block:'center'});f&&f.focus()}break;
   case 'dr-fu':DR.draft.followups.push({data:TODAY_ISO,etapa:$('#d-etapa').value});$('#fu-list').innerHTML=fuList();break;
   case 'dr-fu-del':DR.draft.followups.splice(+b.dataset.i,1);$('#fu-list').innerHTML=fuList();break;
+  case 'dr-hist-del':DR.draft.historico.splice(+b.dataset.i,1);$('#hist-list').innerHTML=histList();break;
   case 'addAcao':DR.acoes=readActs();DR.acoes.push({status:'Em andamento'});$('#acts').innerHTML=DR.acoes.map(actHTML).join('');break;
   case 'delAcao':{DR.acoes=readActs();const[x]=DR.acoes.splice(+b.dataset.i,1);if(x&&x._id)DR.del.push(x._id);$('#acts').innerHTML=DR.acoes.map(actHTML).join('');break}
   case 'dr-save':saveDrawer(b);break;
@@ -2360,7 +2363,7 @@ let dkT=0;document.addEventListener('input',ev=>{const t=ev.target;
  if(DR&&(DR.kind==='entrevista'||(DR.kind==='novaEnt'&&DR.step===2))&&t.closest('#dr-form')&&['tecnico','relacionamento','fimContrato','data','prazoRetornoMeses','retornoEnviadoEm'].includes(t.dataset.f)){const o={...(DR.kind==='entrevista'?S.entrevistas[DR.id]:DR.e),...clean(readEnt($('#dr-form')))};if($('#ent-calc'))$('#ent-calc').innerHTML=entCalc(o);if($('#qmini'))$('#qmini').innerHTML=quadMini(o);
   if(t.dataset.f==='tecnico'||t.dataset.f==='relacionamento'){const s=quadSug(o.tecnico,o.relacionamento);const h=$('#d-quadrante').parentElement.querySelector('.hint');if(h&&s)h.innerHTML=`Pelas notas: <b>${s}</b>. Use “Zona” quando houver fatores externos.`}}});
 document.addEventListener('change',async ev=>{const t=ev.target,u=S.ui;
- if(t.id==='d-etapa'){$$('#dr-form [data-et]').forEach(w=>w.hidden=!t.value.startsWith(w.dataset.et+'.'));const wf=$('#wrap-fu');if(wf&&/^[23]\./.test(t.value))wf.hidden=false}
+ if(t.id==='d-etapa'){$$('#dr-form [data-et="4"]').forEach(w=>w.hidden=!t.value.startsWith('4.'));const fu=/^[23]\./.test(t.value);const wf=$('#wrap-fu');if(wf&&fu)wf.hidden=false;const wp=$('#wrap-prox');if(wp)wp.hidden=!fu}
  if(t.id==='d-etapa'&&$('#wrap-retomar')){const pa=['Stand by','Adiou'].includes(t.value);$('#wrap-retomar').hidden=!pa;if(pa)setTimeout(()=>{const f=$('#d-retomarEm');f&&!f.value&&f.focus()},20);return}
  if(t.id==='opt-comite'){$('#fs-comite').hidden=!t.checked;if(t.checked)setTimeout(()=>{const f=$('#d-pedidoComite');f&&f.focus()},20);return}
  if(t.dataset&&t.dataset.chk){t.closest('.td-i').classList.toggle('on',t.checked);return}
@@ -2392,9 +2395,15 @@ async function saveDrawer(btn){
   const nota=(o.nota||'').trim();const mud=[];
   if(cur.etapa&&o.etapa!==cur.etapa)mud.push(`${cur.etapa} → ${o.etapa}${['Stand by','Adiou'].includes(o.etapa)&&o.retomarEm?` (retomar em ${fd(o.retomarEm)})`:''}`);
   if(cur.kam&&o.kam&&o.kam.trim()!==String(cur.kam).trim())mud.push(`KAM: ${cur.kam} → ${o.kam.trim()}`);
-  const linha=[mud.join(' · '),nota].filter(Boolean).join(' — ');if(linha)hist.push({data:TODAY_ISO,texto:linha});
-  const body={...mergeForm(cur,collect(form)),followups:DR.draft.followups,historico:hist};delete body.nota;if(linha)body.obs=stampTxt(linha);
-  if(o.etapa==='2. Aguardando KAM'&&!o.acionadoKam)body.acionadoKam=TODAY_ISO;
+  const D=o.quando&&o.quando<=TODAY_ISO?o.quando:TODAY_ISO;
+  const linha=[mud.join(' · '),nota].filter(Boolean).join(' — ');if(linha)hist.push({data:D,texto:linha});
+  const fus=[...DR.draft.followups];const body={...mergeForm(cur,collect(form)),historico:hist};delete body.nota;delete body.quando;if(linha)body.obs=stampTxt(linha,D);
+  const et2=o.etapa.startsWith('2.'),et3=o.etapa.startsWith('3.'),mudou=o.etapa!==cur.etapa;
+  if(et2&&(mudou||!body.acionadoKam)){if(!body.acionadoKam||mudou)body.acionadoKam=D}
+  else if(et3&&(mudou||!body.convite)){if(!body.convite||mudou)body.convite=D}
+  else if((et2||et3)&&nota&&D!==(et2?body.acionadoKam:body.convite)&&!fus.some(f=>f.data===D&&f.etapa===o.etapa)){fus.push({data:D,etapa:o.etapa});fus.sort((x,y)=>String(x.data).localeCompare(String(y.data)))}
+  body.followups=fus;
+  if(et2||et3){if(o.proximoFollowup&&o.proximoFollowup>=TODAY_ISO)body.proximoFollowup=o.proximoFollowup;else body.proximoFollowup=null}else delete body.proximoFollowup;
   if(!['Stand by','Adiou'].includes(o.etapa))delete body.retomarEm;
   if(await put('clientes',id,body)){toast('Cliente salvo.');closeDrawer()}
  }else if(DR.kind==='entrevista'){
