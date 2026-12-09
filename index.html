@@ -809,7 +809,6 @@ body.rg-dragging .rg-col.drop{background:color-mix(in srgb,var(--green) 12%,tran
       <button class="rail-tg" id="rail-tg" aria-label="Recolher menu" title="Recolher menu"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
     </div>
     <nav class="navgrp"><span>Operacional</span>
-      <a class="nav" href="#hoje" data-nav="hoje"><svg viewBox="0 0 24 24"><path d="M4 12l4 4L20 6"/></svg>Hoje<em class="cnt" id="cnt-hoje" hidden></em></a>
       <a class="nav" href="#cronograma" data-nav="cronograma"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Cronograma</a>
       <a class="nav" href="#entrevistas" data-nav="entrevistas"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Entrevistas</a>
       <a class="nav" href="#plano" data-nav="plano"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Plano de ação</a>
@@ -1166,7 +1165,7 @@ async function boot(){
  route();setSync();
  if((!window.claude||!claude.use)&&SUPA.url){try{await supaShim()}catch(e){console.error(e);dbState='off';setSync();render();return}}
  if(!window.claude||!claude.use){dbState='off';setSync();render();return}
- claude.use('user').then(async u=>{userCap=u;if(u){try{const ow=await u.isOwner(),ed=await u.canEdit();isAdm=!!(ow||ed);document.body.classList.toggle('op',!isAdm);if(!isAdm&&view==='parametros')location.hash='hoje';else render()}catch{};try{myId=await u.id()}catch{};try{const w=await u.can('data.write');if(w===false){readOnly=true;setSync();schedule()}}catch{}}});
+ claude.use('user').then(async u=>{userCap=u;if(u){try{const ow=await u.isOwner(),ed=await u.canEdit();isAdm=!!(ow||ed);document.body.classList.toggle('op',!isAdm);if(!isAdm&&view==='parametros')location.hash='cronograma';else render()}catch{};try{myId=await u.id()}catch{};try{const w=await u.can('data.write');if(w===false){readOnly=true;setSync();schedule()}}catch{}}});
  claude.use('sample').then(s=>{sample=s;schedule()});
  claude.use('downloads').then(d=>{downloads=d;schedule()});
  db=await claude.use('db');
@@ -1193,21 +1192,21 @@ function nextId(prefix,coll){let mx=0;for(const id of Object.keys(S[coll])){cons
 const stampTxt=(t,d)=>`${fd(d||TODAY_ISO)} · ${t}`;
 
 /* ============ routing & render ============ */
-const VIEWS=['hoje','regua','historico','cronograma','entrevistas','plano','relatorios','executivo','parametros'];
-let view='hoje';
+const VIEWS=['regua','historico','cronograma','entrevistas','plano','relatorios','executivo','parametros'];
+let view='cronograma';
 const NAVMAP={regua:'cronograma',historico:'cronograma',relatorios:'executivo'};
 const SUBTABS={cronograma:[['cronograma','Lista'],['regua','Régua'],['historico','Histórico']],executivo:[['executivo','Painel'],['relatorios','Relatórios e Excel']]};
 function subTabs(v){const g=SUBTABS[NAVMAP[v]||v];if(!g)return '';return `<div class="subtabs" role="tablist">${g.map(([k,l])=>`<a href="#${k}" role="tab" class="${k===v?'on':''}" aria-selected="${k===v}">${l}</a>`).join('')}</div>`}
-function route(){const h=(location.hash||'').slice(1);view=VIEWS.includes(h)&&(isAdm||h!=='parametros')?h:'hoje';const nv=NAVMAP[view]||view;$$('.nav').forEach(a=>a.classList.toggle('on',a.dataset.nav===nv));render()}
+function route(){const h=(location.hash||'').slice(1);view=VIEWS.includes(h)&&(isAdm||h!=='parametros')?h:'cronograma';const nv=NAVMAP[view]||view;$$('.nav').forEach(a=>a.classList.toggle('on',a.dataset.nav===nv));render()}
 window.addEventListener('hashchange',route);
 function render(){
  const ae=document.activeElement,aid=ae&&ae.id&&$('#view').contains(ae)?ae.id:null,sel=aid&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
  const v=$('#view');
  const loading=dbState==='connecting'||(dbState==='ok'&&!S.ready.clientes);
  v.innerHTML=subTabs(view)+(dbState==='off'?`<div class="banner">A base compartilhada não está disponível aqui. Abra a página pelo claude.ai, conectada à sua conta, para ver e editar os dados.</div>`:'')+
-  ({hoje:vHoje,regua:vRegua,historico:vHist,relatorios:vRel,cronograma:vCrono,entrevistas:vEnt,plano:vPlano,executivo:vExec,parametros:vParams}[view])(loading);
+  ({regua:vRegua,historico:vHist,relatorios:vRel,cronograma:vCrono,entrevistas:vEnt,plano:vPlano,executivo:vExec,parametros:vParams}[view])(loading);
  if(view==='parametros'&&supa)setTimeout(supaAcessos,0);
- const tasks=buildTasks();const n=tasks.filter(t=>t.due&&diff(t.due)<=0).length;const c=$('#cnt-hoje');c.hidden=!n;c.textContent=n;
+ 
  if(DR&&DR.kind==='quick')refreshQuick();
  if(aid){const el=document.getElementById(aid);if(el){el.focus();if(sel&&el.setSelectionRange)try{el.setSelectionRange(...sel)}catch{}}}
 }
