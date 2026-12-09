@@ -821,6 +821,38 @@ body.rg-dragging .rg-col.drop{background:color-mix(in srgb,var(--green) 12%,tran
 .rm-cli{font-weight:800;font-size:11.5px;color:var(--ink-2)}.rm-sub{font-size:11.5px;color:var(--ink-3)}.crit-t{color:var(--crit)}
 .rm-empty{font-size:12px;color:var(--ink-3);text-align:center;margin:18px 0}
 .sum-row{display:flex;gap:10px;flex-wrap:wrap}
+
+.cm-wrap{overflow-x:auto;display:flex;flex-direction:column;gap:18px;padding-bottom:10px}
+.cm-slide{background:#fff;color:#221C46;width:1240px;min-width:1240px;min-height:697px;padding:22px 36px;box-sizing:border-box;font-family:Verdana,"Segoe UI",Arial,sans-serif;box-shadow:var(--shadow);border-radius:4px;display:flex;flex-direction:column;gap:6px}
+.cm-slide *{box-sizing:border-box}
+.cm-tt{display:flex;gap:16px;align-items:center}.cm-chev{width:30px;height:62px;background:#00EB5E;clip-path:polygon(0 0,55% 0,100% 30%,100% 70%,55% 100%,0 100%,0 0);flex:none}
+.cm-tt h2{font-size:34px;margin:0;font-weight:800;color:#221C46;letter-spacing:-.3px}.cm-tt p{margin:2px 0 0;color:#8A87A2;font-size:17px}.cm-tt p b{color:#6E6B85}
+.cm-h{font-size:14px;letter-spacing:.5px;font-weight:800;margin:10px 0 2px;color:#221C46}
+.cm-funil{display:flex;align-items:flex-start;gap:14px}.cm-f{flex:1;min-width:0}.cm-big{font-size:34px;font-weight:800;line-height:1.1;display:block}
+.cm-bar{height:10px;border:1px solid #221C46;background:#fff;margin:4px 0}.cm-bar i{display:block;height:100%}
+.cm-bar2{height:9px;margin:4px 0}.cm-fl{font-weight:800;font-size:14px;color:#3a3555}.cm-fs{font-size:11.5px;color:#55516F}
+.cm-ar{font-size:30px;font-weight:800;align-self:center;margin-top:10px}.cm-pl{font-size:24px;font-weight:800;align-self:center;margin-top:12px}.cm-br{font-size:44px;font-weight:200;color:#8A87A2;align-self:center;margin-top:6px}
+.cm-funil2 .cm-f:first-child{flex:1.3}
+.cm-mid{display:flex;gap:22px;border-top:1px solid #221C46;padding-top:6px;align-items:flex-start}
+.cm-ent{flex:1}.cm-ent table{width:100%;border-collapse:collapse;font-size:14px}.cm-ent th{text-align:left;font-weight:800;padding:2px 0;border-bottom:1px solid #D3D1E2}.cm-ent td{padding:2px 0}
+.cm-nota{width:140px;height:120px;background:#221C46;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;clip-path:polygon(0 0,86% 0,100% 14%,100% 100%,0 100%)}.cm-nota b{font-size:46px;color:#00EB5E;line-height:1}.cm-nota span{font-size:14px}.cm-nota small{font-size:10px}
+.cm-q{position:relative;width:200px;height:130px;padding:10px 0 18px 26px;font-size:9px;color:#55516F}.cm-qg{position:relative;width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px}.cm-qg>i{display:block}
+.cm-qy{position:absolute;left:-6px;top:30px;transform:rotate(-90deg);transform-origin:center;text-align:center;line-height:1.1}.cm-qh{position:absolute;left:4px;top:0}.cm-qx{position:absolute;bottom:0;left:30px}.cm-qr{position:absolute;right:0;bottom:-10px}
+.cm-dot{position:absolute;transform:translate(-8px,-50%);display:flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#221C46;white-space:nowrap}.cm-dot i{width:11px;height:11px;border-radius:50%;border:1.5px solid #221C46}
+.cm-bot{display:flex;gap:26px;border-top:1px solid #221C46;padding-top:4px;flex:1;min-height:0}
+.cm-mx{flex:1.05}.cm-mx table{width:100%;border-collapse:collapse;font-size:12.5px}.cm-mx th{font-size:11px;font-weight:800;padding:2px}.cm-mx td{border-bottom:1px solid #E8E7F2;padding:2px 4px;text-align:center}.cm-mx td:first-child{text-align:left;line-height:1.1;width:190px}.cm-mx td:first-child b{white-space:nowrap}.cm-mx td small{display:block;font-size:9.5px;color:#55516F;font-weight:400}
+.cm-sq{display:inline-block;width:15px;height:15px;vertical-align:middle}.cm-leg{display:flex;gap:28px;font-size:9.5px;color:#55516F;margin-top:6px}.cm-leg span{display:flex;gap:6px;align-items:center}.cm-leg .cm-sq{width:10px;height:10px}
+.cm-pd{flex:1}.cm-pd h4{margin:4px 0 6px;font-size:15px}.cm-pd h4 small{font-weight:400;font-size:11px;color:#55516F;margin-left:6px}
+.cm-dor{background:#FFE3E4;border-radius:0 6px 6px 0;padding:5px 10px;font-size:10.5px;margin-bottom:4px;line-height:1.3}.cm-dor span{font-weight:400}
+.cm-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;align-items:start}
+.cm-card{flex:1;border:1px solid #CAC7E6;border-radius:12px;background:#FFF6F6;padding:10px 14px}.cm-card h3{margin:0;font-size:24px;font-weight:800}.cm-ctx{font-size:12px;margin:4px 0 6px;color:#3a3555}
+.cm-row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #E8E7F2;padding:5px 0;cursor:pointer}.cm-row b{font-size:14px;display:block}.cm-row small{font-size:10.5px;color:#55516F}.cm-row:hover{background:#fff}
+.cm-pill{font-size:10px;font-weight:800;padding:5px 0;width:148px;text-align:center;flex:none;color:#221C46}.cm-and{background:#17CCF9}.cm-ok{background:#00EB5E}.cm-wait{background:#E8E7F2;border:1px solid #221C46}.cm-ini{background:#fff;border:1px solid #FF7375;color:#C93A45}.cm-atn{background:#FF7375}
+.cm-minis{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.cm-mini{border:1px solid #CAC7E6;border-radius:10px;background:#F0F0F7;padding:6px 12px}.cm-mini-a{background:#FFE7E8}.cm-mini>div{display:flex;justify-content:space-between;align-items:center;gap:10px}.cm-mini h3{margin:0;font-size:19px;font-weight:800}.cm-mini p{margin:2px 0 0;font-size:11px}
+.cm-crits{display:flex;gap:16px}.cm-crit{flex:1;display:flex;gap:10px;border:1px solid #CAC7E6;padding:8px 10px}.cm-crit>div{flex:1}.cm-crit h3{font-size:14px;margin:0 0 4px;color:#C93A45}.cm-crit h3 em{font-weight:400;font-size:12px}.cm-crit p{font-size:10.5px;margin:0}
+.cm-crit aside{background:#221C46;color:#fff;width:150px;flex:none;padding:8px;clip-path:polygon(0 0,86% 0,100% 14%,100% 100%,0 100%)}.cm-crit aside b{color:#00EB5E;display:block;font-size:13px}.cm-crit aside span{font-size:11px}
+.cm-hint{font-size:12px;color:#8A87A2}
 </style>
 
 <div class="app" id="app">
@@ -1214,10 +1246,10 @@ function nextId(prefix,coll){let mx=0;for(const id of Object.keys(S[coll])){cons
 const stampTxt=(t,d)=>`${fd(d||TODAY_ISO)} · ${t}`;
 
 /* ============ routing & render ============ */
-const VIEWS=['roadmap','regua','historico','cronograma','entrevistas','plano','relatorios','executivo','parametros'];
+const VIEWS=['comite','roadmap','regua','historico','cronograma','entrevistas','plano','relatorios','executivo','parametros'];
 let view='cronograma';
-const NAVMAP={roadmap:'plano',regua:'cronograma',historico:'cronograma',relatorios:'executivo'};
-const SUBTABS={plano:[['roadmap','Roadmap'],['plano','Lista']],cronograma:[['cronograma','Lista'],['regua','Régua'],['historico','Histórico']],executivo:[['executivo','Painel'],['relatorios','Relatórios e Excel']]};
+const NAVMAP={comite:'executivo',roadmap:'plano',regua:'cronograma',historico:'cronograma',relatorios:'executivo'};
+const SUBTABS={plano:[['roadmap','Roadmap'],['plano','Lista']],cronograma:[['cronograma','Lista'],['regua','Régua'],['historico','Histórico']],executivo:[['executivo','Painel'],['comite','Slides do Comitê'],['relatorios','Relatórios e Excel']]};
 function subTabs(v){const g=SUBTABS[NAVMAP[v]||v];if(!g)return '';return `<div class="subtabs" role="tablist">${g.map(([k,l])=>`<a href="#${k}" role="tab" class="${k===v?'on':''}" aria-selected="${k===v}">${l}</a>`).join('')}</div>`}
 function route(){const h=(location.hash||'').slice(1);view=VIEWS.includes(h)&&(isAdm||h!=='parametros')?h:'cronograma';const nv=NAVMAP[view]||view;$$('.nav').forEach(a=>a.classList.toggle('on',a.dataset.nav===nv));render()}
 window.addEventListener('hashchange',route);
@@ -1226,7 +1258,7 @@ function render(){
  const v=$('#view');
  const loading=dbState==='connecting'||(dbState==='ok'&&!S.ready.clientes);
  v.innerHTML=subTabs(view)+(dbState==='off'?`<div class="banner">A base compartilhada não está disponível aqui. Abra a página pelo claude.ai, conectada à sua conta, para ver e editar os dados.</div>`:'')+
-  ({roadmap:vRoad,regua:vRegua,historico:vHist,relatorios:vRel,cronograma:vCrono,entrevistas:vEnt,plano:vPlano,executivo:vExec,parametros:vParams}[view])(loading);
+  ({comite:vComite,roadmap:vRoad,regua:vRegua,historico:vHist,relatorios:vRel,cronograma:vCrono,entrevistas:vEnt,plano:vPlano,executivo:vExec,parametros:vParams}[view])(loading);
  if(view==='parametros'&&supa)setTimeout(supaAcessos,0);
  
  if(DR&&DR.kind==='quick')refreshQuick();
@@ -1572,6 +1604,73 @@ function quadSvg(E){const c=cfg();
   <text transform="translate(12 ${(pad.t+H-pad.b)/2}) rotate(-90)" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--ink-2)">Técnico (0–10) →</text></svg>`;
  return pts.length?svg:'<div class="empty">Sem notas de técnico e relacionamento no período.</div>'}
 function exHead(n,q,a){return `<div class="xh"><span class="xh-n">${n}</span><div><h2>${q}</h2>${a?`<p>${a}</p>`:''}</div></div>`}
+
+/* ============ visão Comitê (igual aos slides) ============ */
+const CM_CAT=[['Estorno e processos','estorno, prazos e SLA',['Estorno','Processos']],['Fraude e segurança','fraude e extravio',['Fraudes/Segurança']],['App e plataforma','app, pedido, tecnologia',['APP','Plataforma de pedido','Tecnologia/Automação']],['Vale-Transporte','operação e relatórios de VT',['VT']],['Atendimento','concierge, central, farmer',['Concierge','Atendimento Central','Atendimento Farmer']],['Comunicação','materiais e implantação',['Comunicação/Materiais','Implantação']],['Financeiro e fiscal','nota fiscal, faturamento',['Oferta/Preço','Condições contratuais']],['Rede e produto','rede, logística, produto',['Rede Credenciada','Logística','Produto']]];
+const CM_RANK={Negativo:3,Oportunidade:2,Positivo:1,Neutro:0};
+function cmNome(n){n=String(n||'');const par=n.match(/\(([^)]+)\)/);if(par)n=par[1];n=n.replace(/^Grupo\s+/i,'').replace(/\s+Terceiriza\S*.*$/i,'').replace(/\s+-\s+.*$/,'').replace(/_.*$/,'').trim();if(n===n.toUpperCase())n=n.split(/\s+/).map(w=>w.length<=5?w:w[0]+w.slice(1).toLowerCase()).join(' ');return n}
+function cmCat(tema){const c=CM_CAT.find(x=>x[2].includes(tema));return c?c[0]:'Outros'}
+function cmStatus(t){const d=temaD(t);if(d.concluido)return ['CONCLUÍDO','ok'];if(t.statusRetorno==='Não iniciado'||!t.statusRetorno)return ['A INICIAR','ini'];if(d.open.length&&d.open.every(a=>/^aguardando/i.test(a.status||'')))return ['AGUARDANDO CLIENTE','wait'];return ['EM ANDAMENTO','and']}
+function vComite(loading){
+ const u=S.ui;
+ const fys=[...new Set(list('entrevistas').map(e=>fy(e.data)).filter(Boolean))].sort().reverse();
+ let h=headHTML('Visão executiva','os dois slides do Comitê, com os números de hoje',`${sel('f-fy',fys,u.fy,'Todas as entrevistas')}`);
+ if(loading)return h+loadingHTML();
+ const c=cfg();const all=list('clientes');const at=(k,n)=>(k.etapa||'').startsWith(n+'.');
+ const eleg=all.filter(k=>!['LOST / fora do escopo','Recusou'].includes(k.etapa));
+ const bvE=eleg.reduce((x,k)=>x+(+k.bv||0),0);const pctBV=c.bvTotal?Math.round(bvE/+c.bvTotal*100):null;
+ const aAcionar=eleg.filter(k=>at(k,1)).length,acion=eleg.length-aAcionar;
+ const agend=eleg.filter(k=>at(k,4)||at(k,5));const ag4=eleg.filter(k=>at(k,4));
+ const nKam=eleg.filter(k=>at(k,2)).length,nSb=eleg.filter(k=>['Stand by','Adiou'].includes(k.etapa)).length,nCli=eleg.filter(k=>at(k,3)).length;
+ const E=list('entrevistas').filter(e=>!u.fy||fy(e.data)===u.fy).sort((a,b)=>String(a.data).localeCompare(String(b.data)));
+ const nEnt=E.length;const pct=n=>eleg.length?Math.max(2,Math.round(n/eleg.length*100)):0;
+ const bar=(n,lab,sub,col)=>`<div class="cm-f"><b class="cm-big">${n}</b><div class="cm-bar"><i style="width:${pct(n)}%;background:${col}"></i></div><div class="cm-fl">${lab}</div><div class="cm-fs">${sub}</div></div>`;
+ const notas=E.map(e=>+e.nota).filter(n=>!isNaN(n));const media=notas.length?(notas.reduce((a,b)=>a+b,0)/notas.length):null;
+ const QC={'Crise':'#FF7375','Assistência Técnica':'#FFDC37','Assessoria':'#FFDC37','Risco Baixo':'#00EB5E','Zona':'#9C98B5'};
+ const dots=E.filter(e=>e.tecnico!=null&&e.relacionamento!=null).map(e=>{const x=Math.min(96,Math.max(4,+e.relacionamento*10)),y=Math.min(94,Math.max(6,100-(+e.tecnico*10)));return `<span class="cm-dot" style="left:${x}%;top:${y}%"><i style="background:${QC[e.quadrante]||'#9C98B5'}"></i>${esc(cmNome(e.cliente).split(' ')[0])}</span>`}).join('');
+ const T=list('temas').filter(t=>E.some(e=>e._id===t.entrevistaId));
+ const dores=T.filter(t=>t.tipo==='Negativo');
+ // matriz por categoria
+ const cellOf=(e,cat)=>{let best=null;Object.entries(e.temas||{}).forEach(([t,v])=>{if(cmCat(t)!==cat[0])return;if(best==null||CM_RANK[v]>CM_RANK[best])best=v});return best};
+ const sq=v=>v==='Negativo'?'<i class="cm-sq" style="background:#FF7375" title="Dor"></i>':v==='Oportunidade'?'<i class="cm-sq" style="background:#FFDC37" title="Oportunidade"></i>':v==='Positivo'?'<i class="cm-sq" style="background:#00EB5E" title="Ponto forte"></i>':v==='Neutro'?'<i class="cm-sq" style="background:#D3D1E2" title="Neutro"></i>':'';
+ const nm=e=>esc(cmNome(e.cliente));
+ const cliSemDor=E.filter(e=>!dores.some(t=>t.entrevistaId===e._id));
+ const linhas=CM_CAT.map(cat=>{const ds=dores.filter(t=>cmCat(t.tema)===cat[0]);if(!ds.length)return '';const by=[];ds.forEach(t=>{const l=by.find(b=>b.id===t.entrevistaId);(l?l.it:(by.push({id:t.entrevistaId,cli:t.cliente,it:[]}),by[by.length-1].it)).push(t.resumo||t.frase||t.tema)});
+  return `<div class="cm-dor">${by.map(b=>`<b>${b.it.map(esc).join(' · ')}</b> <span>(${esc(cmNome(b.cli))})</span>`).join(' · ')}</div>`}).join('');
+ const s1=`<section class="cm-slide" aria-label="Slide 1">
+  <div class="cm-tt"><span class="cm-chev"></span><div><h2>FER: O que os grandes clientes dizem sobre nós</h2><p>Entrevista estruturada com os maiores clientes para medir a percepção e <b>agir antes do risco virar perda!</b></p></div></div>
+  <h4 class="cm-h">FUNIL DE CONTATO | ${eleg.length} CDs PARTICIPANTES${pctBV!=null?`, ${pctBV}% DO BV DA COMPANHIA`:''}</h4>
+  <div class="cm-funil">${bar(eleg.length,'Elegíveis','','#FF7375')}<span class="cm-ar">›</span>${bar(acion,'KAM acionado',`${aAcionar} a acionar KAM`,'#FFDC37')}<span class="cm-ar">›</span>${bar(agend.length,'Agendaram',`${nKam} aguardando KAM + ${nSb} Standby + ${nCli} cliente`,'#00EB5E')}<span class="cm-ar">›</span>${bar(eleg.filter(k=>at(k,5)).length,'Entrevistados',ag4.length?`${pl(ag4.length,'agendado','agendados')} ${ag4.map(k=>k.dataAgendada?fd(k.dataAgendada).slice(0,5):'').filter(Boolean).join(', ')}`:'','#17CCF9')}</div>
+  <div class="cm-mid"><div class="cm-ent"><h4 class="cm-h">ENTREVISTAS REALIZADAS</h4><table><thead><tr><th>Cliente</th><th>B.V. mensal</th><th>Data da entrevista</th><th>Tempo de relacionamento</th></tr></thead><tbody>${E.map(e=>`<tr><td><b>${nm(e)}</b></td><td>${brl(e.bv)}</td><td>${e.data?fd(e.data).slice(0,5):'–'}</td><td>${esc(e.tempoRel||'–')}</td></tr>`).join('')}</tbody></table></div>
+   <div class="cm-nota"><b>${media!=null?media.toLocaleString('pt-BR',{maximumFractionDigits:1}):'–'}</b><span>nota média</span><small>${pl(notas.length,'cliente','clientes')} · 0 a 10</small></div>
+   <div class="cm-q"><span class="cm-qy">Problemas<br>técnicos</span><span class="cm-qh">High</span><div class="cm-qg"><i style="background:#FFF1B8"></i><i style="background:#FFD3D5"></i><i style="background:#C9F7DA"></i><i style="background:#FFF1B8"></i>${dots}</div><span class="cm-qx">Problemas de relacionamento</span><span class="cm-qr">High</span></div></div>
+  <div class="cm-bot"><div class="cm-mx"><h4 class="cm-h">COMO OS CLIENTES AVALIARAM CADA TEMA - PRINCIPAIS DORES</h4><table><thead><tr><th></th>${E.map(e=>`<th>${nm(e)}</th>`).join('')}</tr></thead><tbody>${CM_CAT.map(cat=>`<tr><td><b>${cat[0]}</b><small>${cat[1]}</small></td>${E.map(e=>`<td>${sq(cellOf(e,cat))}</td>`).join('')}</tr>`).join('')}</tbody></table>
+   <div class="cm-leg"><span><i class="cm-sq" style="background:#FF7375"></i>Dor</span><span><i class="cm-sq" style="background:#FFDC37"></i>Oportunidade</span><span><i class="cm-sq" style="background:#00EB5E"></i>Ponto forte</span></div></div>
+   <div class="cm-pd"><h4>Principais dores <small>${pl(dores.length,'dor','dores')} em ${pl(new Set(dores.map(t=>t.entrevistaId)).size,'cliente','clientes')}${cliSemDor.length?` · ${cliSemDor.map(nm).join(', ')} sem dor`:''}</small></h4>${linhas||'<div class="cm-dor">Nenhuma dor registrada.</div>'}</div></div>
+ </section>`;
+ // slide 2
+ const planos=dores.filter(t=>t.encaminhamento==='Plano de ação');const stc=k=>planos.filter(t=>cmStatus(t)[1]===k).length;
+ const seg=(n,lab,col,brd)=>`<div class="cm-f"><b class="cm-big">${n}</b><div class="cm-bar2" style="background:${col};${brd?'border:1px solid #221C46':''}"></div><div class="cm-fl">${lab}</div></div>`;
+ const cards=E.map(e=>{const ds=dores.filter(t=>t.entrevistaId===e._id);const d=entD(e);const open=ds.filter(t=>cmStatus(t)[1]!=='ok');return {e,d,ds,open}});
+ const full=cards.filter(x=>x.open.length||(x.d.alerta&&x.ds.length)),mini=cards.filter(x=>!full.includes(x));
+ const pill=t=>{const [l,k]=cmStatus(t);return `<span class="cm-pill cm-${k}">${l}</span>`};
+ const ctx=x=>x.e.pedidoComite||x.e.proximaAcao||'';
+ const fullCard=x=>`<div class="cm-card"><h3>${nm(x.e)}</h3>${ctx(x)?`<p class="cm-ctx">${esc(ctx(x))}</p>`:''}${x.ds.map(t=>`<div class="cm-row" data-a="rmTema" data-id="${esc(t._id)}" role="button" tabindex="0"><div><b>${esc(t.resumo||t.tema)}</b><small>${esc([t.objetivo&&String(t.objetivo).length<70?t.objetivo:'',[t.area,t.owner?`(${t.owner})`:''].filter(Boolean).join(' ')].filter(Boolean).join(' · '))}</small></div>${pill(t)}</div>`).join('')}</div>`;
+ const miniCard=x=>{const atn=x.d.alerta;return `<div class="cm-mini ${atn?'cm-mini-a':''}"><div><h3>${nm(x.e)}</h3>${atn?`<span class="cm-pill cm-atn">ATENÇÃO</span>`:`<span class="cm-pill cm-ok">${x.ds.length?'CONCLUÍDO':'SEM DORES'}</span>`}</div><p>${atn?esc(x.d.motivos.map(m=>m.startsWith('Percepção')?'entrevista em Crise':m.startsWith('WoI')?'mudou interlocução ou decisor':m.startsWith('Concorrência')?'concorrência rondando':m.startsWith('Contrato')?'contrato '+m.replace(/^Contrato:\s*/,''):m).join(' · ')):`${esc(x.e.quadrante||'')}${x.ds.length?` · <b>${pl(x.ds.length,'dor já resolvida','dores já resolvidas')}</b>`:' · sem dores'}`}</p></div>`};
+ const crit=T.filter(t=>t.comite).slice(0,2);
+ const critBox=t=>{const outros=list('temas').filter(o=>o.tema===t.tema&&o._id!==t._id);const bvO=[...new Set(outros.map(o=>o.entrevistaId))].reduce((x,id)=>x+(+(S.entrevistas[id]||{}).bv||0),0);
+  return `<div class="cm-crit"><div><h3>${esc(String(t.resumo||t.tema).toUpperCase())}: <em>${outros.length?`Dor de outras contas ${brl(bvO)} de BV`:`Dor específica da ${esc(cmNome(t.cliente))}`}</em></h3><p>${esc(t.necessidade||t.frase||'')}</p></div><aside><b>AÇÃO SUGERIDA</b><span>${esc(t.objetivo||'—')}</span></aside></div>`};
+ const s2=`<section class="cm-slide" aria-label="Slide 2">
+  <div class="cm-tt"><span class="cm-chev"></span><div><h2>FER: Dores e Plano de Ação</h2><p>Detalhamento do plano de ação - cliente a cliente</p></div></div>
+  <h4 class="cm-h">FUNIL DO PLANO DE AÇÃO</h4>
+  <div class="cm-funil cm-funil2">${seg(dores.length,'Dores mapeadas','#221C46')}<span class="cm-ar">›</span>${seg(planos.length,'Planos de ação','#FFDC37')}<span class="cm-br">[</span>${seg(stc('ok'),'Concluídos','#00EB5E')}<span class="cm-pl">+</span>${seg(stc('and'),'Em andamento','#17CCF9')}<span class="cm-pl">+</span>${stc('ini')?seg(stc('ini'),'A iniciar','#FF7375')+'<span class="cm-pl">+</span>':''}${seg(stc('wait'),'Aguardando cliente','#fff',true)}</div>
+  <h4 class="cm-h">DETALHAMENTO DO PLANO DE AÇÃO</h4>
+  <div class="cm-cards">${full.map(fullCard).join('')}${mini.length?`<div class="cm-minis">${mini.map(miniCard).join('')}</div>`:''}</div>
+  <h4 class="cm-h">TEMAS CRÍTICOS</h4>
+  <div class="cm-crits">${crit.length?crit.map(critBox).join(''):'<p class="cm-hint">Marque “Levar ao Comitê” nas frentes que devem aparecer aqui (até 2). O texto vem da necessidade e a ação sugerida vem do objetivo da frente.</p>'}</div>
+ </section>`;
+ h+=`<p class="muted" style="font-size:12.5px;margin:-4px 0 12px">Mesmo desenho dos slides do Comitê, calculado com a base de hoje. O contexto de cada cliente no slide 2 vem do campo “Pedido ao Comitê” (ou da próxima ação) da entrevista. Clique numa frente para abrir.</p><div class="cm-wrap">${s1}${s2}</div>`;
+ return h}
 function vExec(loading){
  const u=S.ui;
  const fys=[...new Set(list('entrevistas').map(e=>fy(e.data)).filter(Boolean))].sort().reverse();
